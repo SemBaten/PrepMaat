@@ -333,6 +333,7 @@ details.fold.card:not([open]) { gap: 0; }
 .phgrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
 .phgrid figcaption.phact { left: 4px; right: 4px; bottom: 4px; display: flex; gap: 4px; align-items: center; justify-content: space-between; padding: 0 6px; }
 .phgrid figcaption.phact .linkbtn { font-size: 11px; padding: 2px 0; }
+summary.stepsum { font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 700; }
 .privlist { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .warnbox { border-color: var(--accent); background: var(--accent-soft); }
 .btn.danger { color: #b3261e; border-color: #b3261e; }
@@ -2973,7 +2974,7 @@ async function cloudSavePhoto(id, img, d){
   catch(e){ console.warn(e); toast("Foto online zetten lukte niet. Hij staat wel op je telefoon."); }
 }
 /* ============ Feedback van gebruikers (anoniem, alleen Sem kan het lezen in Firebase) ============ */
-const APP_VERSION = "v45";
+const APP_VERSION = "v46";
 const FB_ABOUT = [["algemeen","De hele app"],["planning","Planning"],["recepten","Recepten"],["boodschappen","Boodschappen"],["vandaag","Vandaag"],["profiel","Profiel"]];
 async function flushFeedback(){
   if (!CLOUD.on || !(S.fbQueue || []).length) return;
@@ -4452,6 +4453,9 @@ function starLine(id){
   if (o !== null) out += `<span class="pill num">Jij: ★ ${nl1(o)}</span>`;
   return out;
 }
+let SHUF = { seed: Math.floor(Math.random() * 1e9), k: {} };
+function shufKey(id){ let v = SHUF.k[id]; if (v === undefined){ let h = SHUF.seed ^ 2166136261; for (let i = 0; i < id.length; i++){ h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15; v = SHUF.k[id] = h >>> 0; } return v; }
+function reshuffle(){ SHUF = { seed: Math.floor(Math.random() * 1e9), k: {} }; UI.rmax = 40; }
 function recipeMatches(){
   const f = S.filter, q = (UI.q || "").trim().toLowerCase();
   let list = R.filter(r => f === "alle" || r.type === f || (f === "gemaakt" && ratingsOf(r.id).length));
@@ -4461,6 +4465,8 @@ function recipeMatches(){
   const fitting = list.filter(fits);
   const hidden = list.length - fitting.length;
   if (!S.showAll) list = fitting;
+  /* Standaard: willekeurige volgorde, zodat je bij het rondkijken niet steeds bij dezelfde begint. Blijft gelijk tot je de app opnieuw opent of op Husselen tikt. */
+  if (S.sort === "standaard") list = [...list].sort((a, b) => shufKey(a.id) - shufKey(b.id));
   if (S.sort === "sterren") list = [...list].sort((a, b) => (score(b.id) ?? -1) - (score(a.id) ?? -1));
   if (S.sort === "eiwit") list = [...list].sort((a, b) => pm(b).p - pm(a).p);
   if (S.sort === "kcal") list = [...list].sort((a, b) => pm(a).k - pm(b).k);
@@ -4474,7 +4480,7 @@ function recipeMatches(){
 }
 function recipeListHtml(){
   const { list, hidden } = recipeMatches(), f = S.filter;
-  return `<div class="sub num">${list.length} ${list.length === 1 ? "recept" : "recepten"}${hidden ? ` · <button class="linkbtn" id="showall" style="padding:0;font-size:inherit">${S.showAll ? "verberg" : "toon ook"} ${hidden} die niet bij je smaak passen</button>` : ""}</div>
+  return `<div class="sub num">${list.length} ${list.length === 1 ? "recept" : "recepten"}${S.sort === "standaard" && !(UI.haveIng || []).length && list.length > 2 ? ` · <button class="linkbtn" id="reshuffle" style="padding:0;font-size:inherit">🔀 Husselen</button>` : ""}${hidden ? ` · <button class="linkbtn" id="showall" style="padding:0;font-size:inherit">${S.showAll ? "verberg" : "toon ook"} ${hidden} die niet bij je smaak passen</button>` : ""}</div>
   ${list.length ? list.slice(0, UI.rmax || 40).map(r => `<button class="rcard ${fits(r) ? "" : "nofit"}" data-open="${r.id}" data-ctx="${r.type}">
       <span class="rtop"><span class="rhead"><span class="label">${typeLabel(r)} · ${esc(cuisineName(r.cuisine))}${r.spice ? " · " + SPICE[r.spice].toLowerCase() : ""}</span>
       <h3>${esc(r.name)}</h3></span>${thumbImg(r)}</span><p>${esc(r.short)}</p>
@@ -4519,7 +4525,7 @@ function viewRecipes(){
     </div>
     <div class="row between">
       <label class="label" for="sort">Sorteren op</label>
-      <select id="sort" class="select">${[["standaard","Standaard"],["sterren","Meeste sterren"],["eiwit","Meeste eiwit"],["kcal","Minste calorieën"],["tijd","Snelst klaar"]].map(([k,l]) => `<option value="${k}" ${S.sort===k?"selected":""}>${l}</option>`).join("")}</select>
+      <select id="sort" class="select">${[["standaard","Willekeurig"],["sterren","Meeste sterren"],["eiwit","Meeste eiwit"],["kcal","Minste calorieën"],["tijd","Snelst klaar"]].map(([k,l]) => `<option value="${k}" ${S.sort===k?"selected":""}>${l}</option>`).join("")}</select>
     </div>
   </details>
   ${haveBox()}
@@ -4824,13 +4830,13 @@ function viewList(){
   const nCheck = items.filter(it => !it.have && (HOMECHECK.includes(it.id) || it.pantry)).length;
   return `
   <header class="top"><h1 class="brand" style="font-size:26px">Boodschappen</h1><div class="sub num">${shopCount()} nog te halen</div></header>
-  <details class="section fold card" id="storesfold" ${!sel.length || UI.storesOpen ? "open" : ""}><summary class="label">Mijn supermarkten${sel.length ? `: ${sel.map(x => SNAME[x]).join(", ")}` : ""}</summary>
-    <p class="sub" style="margin:0">Waar doe je boodschappen? Tik er één of meer aan.</p>
+  <details class="section fold card" id="storesfold" ${!sel.length || UI.storesOpen ? "open" : ""} style="${sel.length ? "" : "border-color:var(--accent)"}"><summary class="label stepsum">${items.length ? "1. " : ""}${sel.length ? `Je supermarkt: ${sel.map(x => SNAME[x]).join(", ")}` : "Kies je supermarkt"}</summary>
+    <p class="sub" style="margin:0">Waar doe je boodschappen? Tik er één of meer aan. Dan staat je lijst op de volgorde van die winkel en zie je de prijzen.</p>
     ${storeChips()}
   </details>
   ${!items.length ? `<div class="card"><p style="margin:0">Je lijst is nog leeg. Kies eerst wat je deze week eet.</p><button class="btn primary" data-tab="week" style="justify-self:start">Naar Planning</button></div>` : `
-  ${nCheck ? `<button class="btn full homebtn" id="homecheck"><b>1. Eerst thuis checken</b><span class="sub">${nCheck} dingen die je misschien al hebt. Duurt een minuut.</span></button>` : ""}
-  <button class="btn primary full shopgo" id="shopstart"><b>${nCheck ? "2. " : ""}${got ? "Verder met winkelen" : "Start met winkelen"}</b><span>Grote vakjes, op volgorde van de winkel, scherm blijft aan</span></button>
+  ${nCheck ? `<button class="btn full homebtn" id="homecheck"><b>2. Eerst thuis checken</b><span class="sub">${nCheck} dingen die je misschien al hebt. Duurt een minuut.</span></button>` : ""}
+  <button class="btn primary full shopgo" id="shopstart"><b>${nCheck ? "3. " : "2. "}${got ? "Verder met winkelen" : "Start met winkelen"}</b><span>Grote vakjes, op volgorde van de winkel, scherm blijft aan</span></button>
   ${priceCard(items)}
   ${(() => { const dc = dealCard(items), sb = shareBox(); if (!dc && !sb) return "";
     return `<details class="fold card" id="extrasfold" ${UI.extrasOpen ? "open" : ""}><summary><b>Extra's</b> <span class="sub">${[dc ? "aanbiedingen" : "", sb ? "samen boodschappen doen" : ""].filter(Boolean).join(" en ")}</span></summary>${sb}${dc}</details>`; })()}
@@ -5153,6 +5159,7 @@ document.addEventListener("click", (e) => {
     case "snackpick": UI.snackPick = !UI.snackPick; render(); break;
     case "ics": downloadIcs(); break;
     case "backup": makeBackup(); break;
+    case "reshuffle": reshuffle(); render(); window.scrollTo(0, 0); break;
     case "bksnooze": S.bkSnooze = dayKey(); save(); render(); toast("Je kunt altijd een back-up maken bij Profiel"); break;
     case "restorego": applyRestore(); break;
     case "restorecancel": UI.restore = null; render(); break;
