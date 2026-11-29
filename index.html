@@ -8598,6 +8598,527 @@ const R = [
     "Haal de laurier eruit, halveer de eieren en eet alles met de rijst."
   ]}
 ,
+/* ============ Avondeten d22: 25 nieuwe (november 2026) ============ */
+{ id:"sukiyaki", type:"diner", serves:2, time:30, t:["rund","japans",0],
+  name:"Sukiyaki: Japans rundvlees met mie, paddenstoelen en zoete sojabouillon", short:"Eenpansgerecht met een zacht gekookt eitje.",
+  items:[["mie",140],["water",250],["sojasaus",2],["honing",1.5],["ui",1],["champignons",150],["spitskool",200],["lenteui",3],["olie",1],["biefstuk",300],["ei",2]],
+  steps:[
+    "Kook {mie} zoals op de verpakking staat en giet af.",
+    "Meng {water}, {sojasaus} en {honing}. Snijd {ui} in partjes, {champignons} in plakjes, {spitskool} in reepjes en {lenteui} in stukken. Snijd {biefstuk} in heel dunne plakjes.",
+    ["Bak de ui in {olie} 2 minuten. Doe champignons en kool erbij en bak 3 minuten.",5],
+    ["Giet de saus erbij en laat 3 minuten zacht koken. Leg het vlees en de lente-ui erin en laat 2 minuten garen.",5],
+    ["Breek {ei} in de pan, doe het deksel erop en laat 3 minuten staan tot het eiwit gestold is.",3],
+    "Schep de mie in 2 kommen en verdeel vlees, groente, ei en bouillon erover."
+  ]},
+{ id:"dandannoedels", type:"diner", serves:2, time:25, t:["rund","aziatisch",2],
+  name:"Dan dan-noedels met gehakt, pindasaus en spinazie", short:"Pittige Sichuan-noedels met nootachtige saus.",
+  items:[["mie",140],["spinazie",150],["gehakt",250],["olie",1],["knoflook",2],["gember",0.5],["sojasaus",2],["pindakaas",2],["azijn",1],["honing",0.5],["sambal",1],["water",60],["lenteui",2],["pindas",15]],
+  steps:[
+    "Kook {mie} zoals op de verpakking staat. Doe {spinazie} de laatste minuut erbij en giet af.",
+    ["Bak {gehakt} in {olie} op hoog vuur 6 minuten tot het bruin en een beetje krokant is. Doe geperste {knoflook} en {gember} erbij en bak 1 minuut. Roer {sojasaus:1} erdoor.",7],
+    "Meng {pindakaas}, {sojasaus:1}, {azijn}, {honing}, {sambal} en {water} tot een gladde saus.",
+    "Verdeel de saus over 2 kommen, schep de noedels erop en dan het gehakt. Strooi {lenteui} in ringetjes en gehakte {pindas} erover. Schep alles door elkaar."
+  ]},
+{ id:"zhajiangmian", type:"diner", serves:2, time:25, t:["rund","aziatisch",0],
+  name:"Zhajiang mian: Chinese noedels met gehaktsaus en komkommer", short:"Noedels met een zoet-zoute vleessaus uit Beijing.",
+  items:[["mie",140],["gehakt",250],["olie",1],["ui",1],["knoflook",2],["ketjap",2],["sojasaus",1],["tompuree",20],["water",100],["maizena",0.5],["komkommer",1],["wortel",100],["lenteui",2]],
+  steps:[
+    "Kook {mie} zoals op de verpakking staat en giet af.",
+    ["Bak {gehakt} rul in {olie} 5 minuten. Doe gesnipperde {ui} en {knoflook} erbij en bak 3 minuten.",8],
+    ["Meng {ketjap}, {sojasaus}, {tompuree}, {water} en {maizena}. Giet het bij het gehakt en laat 3 minuten zacht koken tot de saus dik is.",3],
+    "Snijd {komkommer} en {wortel} in dunne reepjes en {lenteui} in ringetjes.",
+    "Verdeel de noedels over 2 kommen, schep de saus erop en leg de groente ernaast."
+  ]},
+{ id:"generaltsokip", type:"diner", serves:2, time:35, t:["kip","aziatisch",1],
+  name:"General Tso's kip: krokante kip in zoet-pittige saus met broccoli", short:"Chinees-Amerikaanse favoriet, minder vet gebakken.",
+  items:[["rijst",140],["water",270],["zout",0.25],["kipdij",300],["ei",1],["maizena",3],["olie",2],["broccoli",250],["knoflook",2],["gember",0.5],["sojasaus",1.5],["honing",1.5],["azijn",1],["sambal",1],["lenteui",2]],
+  steps:[...RICE({w:210,s:0.25}),
+    "Ondertussen: snijd {kipdij} in stukken. Meng met losgeklopt {ei} en {maizena:2.5} tot alle stukjes bedekt zijn.",
+    ["Bak de kip in {olie:1.5} in 2 rondes krokant, per ronde 5 minuten. Schep eruit.",10],
+    GAAR,
+    ["Bak {broccoli} in roosjes met geperste {knoflook} en {gember} in {olie:0.5} 4 minuten met 2 eetlepels water.",4],
+    ["Meng {sojasaus}, {honing}, {azijn}, {sambal}, {maizena:0.5} en {water:60}. Giet bij de broccoli, laat 1 minuut binden en schep de kip erdoor.",1],
+    "Strooi {lenteui} in ringetjes erover en eet met de rijst."
+  ]},
+{ id:"khaopadkip", type:"diner", serves:2, time:35, t:["kip","aziatisch",0],
+  name:"Khao pad: Thaise gebakken rijst met kip, ei en komkommer", short:"Lichter dan nasi, met vissaus en limoen.",
+  items:[["rijst",140],["water",210],["zout",0.25],["kipfilet",250],["olie",1.5],["ui",1],["knoflook",2],["ei",2],["tomaat",1],["vissaus",1],["sojasaus",0.5],["lenteui",2],["komkommer",0.5],["limoen",0.5]],
+  steps:[...RICE({w:210,s:0.25}),
+    "Laat de rijst daarna open afkoelen op een bord. Snijd ondertussen {kipfilet} in kleine blokjes.",
+    ["Bak de kip in {olie:1} 5 minuten met gesnipperde {ui} en {knoflook}. Schuif opzij.",5],
+    ["Doe {olie:0.5} in de lege kant van de pan en roerbak {ei} 1 minuut.",1],
+    GAAR,
+    ["Doe de rijst, {tomaat} in partjes, {vissaus} en {sojasaus} erbij en bak 4 minuten op hoog vuur.",4],
+    "Strooi {lenteui} erover en eet met {komkommer} in plakjes en partjes {limoen}."
+  ]},
+{ id:"nasilemak", type:"diner", serves:2, time:40, t:["kip","aziatisch",1],
+  name:"Nasi lemak: kokosrijst met kip, ei, pinda's en sambal", short:"Het nationale gerecht van Maleisië.",
+  items:[["rijst",140],["kokosmelk",100],["water",110],["zout",0.5],["ei",2],["kipdij",300],["kurkuma",0.5],["koriander",1],["knoflookpoeder",0.5],["olie",1],["sambal",1],["honing",0.5],["ui",1],["pindas",30],["komkommer",0.5]],
+  steps:[
+    "Spoel {rijst}. Doe de rijst met {kokosmelk}, {water} en {zout:0.25} in een pan met deksel en breng aan de kook.",
+    ["Zet het vuur op de laagste stand en laat 12 minuten met deksel garen. Laat daarna 10 minuten rusten.",12],
+    EGGS({m:9}),
+    "Snijd {kipdij} in stukken en meng met {kurkuma}, {koriander}, {knoflookpoeder} en {zout:0.25}.",
+    ["Bak de kip in {olie} 8 minuten krokant.",8],
+    GAAR,
+    ["Bak {ui} in ringen met {sambal} en {honing} 3 minuten in dezelfde pan.",3],
+    "Halveer de eieren. Eet de rijst met kip, ei, de sambal-ui, {pindas} en {komkommer} in plakjes."
+  ]},
+{ id:"ayambakar", type:"diner", serves:2, time:45, t:["kip","aziatisch",1],
+  name:"Ayam bakar: Indonesische ketjapkip uit de oven met rijst en atjar", short:"Zoet gemarineerd, met frisse komkommer-wortelatjar.",
+  items:[["kipdij",350],["ketjap",2],["knoflook",2],["gember",0.5],["koriander",1],["sambal",1],["limoen",0.5],["rijst",140],["water",210],["zout",0.25],["komkommer",0.5],["wortel",100],["azijn",1],["honing",0.5],["sperziebonen",200]],
+  steps:[
+    "Verwarm de oven voor op 200 °C. Meng {ketjap}, geperste {knoflook}, {gember}, {koriander}, {sambal} en het sap van {limoen}. Schep door {kipdij}.",
+    ["Leg de kip op een bakplaat met bakpapier en bak 25 minuten op 200 °C. Bestrijk halverwege met de marinade.",25],
+    ...RICE({w:210,s:0.25}),
+    GAAR,
+    "Snijd {komkommer} en {wortel} in dunne reepjes en meng met {azijn} en {honing}.",
+    ["Kook {sperziebonen} 6 minuten in water en giet af.",6],
+    "Eet de kip met rijst, boontjes en atjar."
+  ]},
+{ id:"kwetiaugarnalen", type:"diner", serves:2, time:25, t:["vis","aziatisch",1],
+  name:"Kwetiau goreng: gebakken platte rijstnoedels met garnalen", short:"Indonesische roerbak met taugé en paksoi.",
+  items:[["rijstnoedels",140],["olie",1.5],["knoflook",2],["ui",1],["garnalen",250],["ei",2],["paksoi",200],["tauge",150],["ketjap",1.5],["sojasaus",1],["sambal",1],["lenteui",2]],
+  steps:[
+    "Week of kook {rijstnoedels} zoals op de verpakking staat en spoel koud af.",
+    ["Bak geperste {knoflook} en {ui} in reepjes in {olie:1} 2 minuten. Doe {garnalen} erbij en bak 2 minuten tot ze roze zijn.",4],
+    ["Schuif opzij en roerbak {ei} in {olie:0.5} 1 minuut.",1],
+    ["Doe {paksoi} in stukken, de noedels, {ketjap}, {sojasaus} en {sambal} erbij en bak 3 minuten op hoog vuur. Schep {tauge} de laatste minuut erdoor.",3],
+    "Strooi {lenteui} in ringetjes erover."
+  ]},
+{ id:"kippasanda", type:"diner", serves:2, time:40, t:["kip","indiaas",0],
+  name:"Kip pasanda: milde Indiase curry met yoghurt en pinda's", short:"Romig en zacht, ideaal als je niet van pittig houdt.",
+  items:[["kipfilet",300],["kwark",150],["garam",1.5],["kurkuma",0.5],["zout",0.75],["rijst",140],["water",310],["ui",1],["knoflook",2],["gember",1],["olie",1],["pindas",30],["kookroom",50],["spinazie",150]],
+  steps:[
+    "Snijd {kipfilet} in reepjes en meng met {kwark:50}, {garam:0.5}, {kurkuma} en {zout:0.25}.",
+    ...RICE({w:210,s:0.25}),
+    ["Ondertussen: bak gesnipperde {ui}, {knoflook} en {gember} in {olie} 5 minuten zacht. Roer {garam:1} erdoor.",5],
+    ["Bak de kip 4 minuten mee. Voeg {water:100}, fijngehakte {pindas} en {zout:0.25} toe en laat 8 minuten zacht koken.",12],
+    GAAR,
+    "Haal de pan van het vuur. Roer {kwark:100}, {kookroom} en {spinazie} erdoor tot de spinazie slinkt. Eet met de rijst."
+  ]},
+{ id:"kedgeree", type:"diner", serves:2, time:35, t:["vis","indiaas",0],
+  name:"Kedgeree: kerrierijst met zalm, ei en doperwten", short:"Brits-Indiaas klassiekertje, mild en vullend.",
+  items:[["ei",2],["rijst",140],["water",210],["zout",0.5],["olie",1],["ui",1],["kerrie",1.5],["kurkuma",0.25],["zalm",250],["doperwten",150],["citroen",0.5],["peterselie",10],["kwark",80]],
+  steps:[EGGS({m:9}),
+    ["Bak gesnipperde {ui} in {olie} 4 minuten. Roer {kerrie} en {kurkuma} erdoor en bak 1 minuut.",5],
+    ["Doe gespoelde {rijst}, {water} en {zout:0.25} erbij, breng aan de kook en laat 12 minuten met deksel op het laagste vuur garen.",12],
+    ["Leg {zalm} met {zout:0.25} bovenop de rijst en {doperwten} ernaast, doe de deksel erop en laat nog 8 minuten garen.",8],
+    "Breek de zalm in stukken en schep door de rijst. Leg de eieren in partjes erop, knijp {citroen} erover uit en strooi {peterselie} erover. Eet met {kwark}."
+  ]},
+{ id:"chimichanga", type:"diner", serves:2, time:40, t:["rund","mexicaans",1],
+  name:"Chimichanga's uit de oven met gehakt, bonen en kaas", short:"Knapperig gebakken burrito's met salsa.",
+  items:[["gehakt",250],["olie",1],["ui",1],["komijn",1],["paprikapoeder",1],["chili",0.25],["kidney",200],["tomblokjes",200],["zout",0.5],["wraps",4],["kaas",60],["tomaat",2],["limoen",0.5],["sla",80],["kwark",100]],
+  steps:[
+    "Verwarm de oven voor op 210 °C.",
+    ["Bak {gehakt} rul in {olie:0.5} met gesnipperde {ui} 5 minuten. Roer {komijn}, {paprikapoeder}, {chili}, {kidney}, {tomblokjes} en {zout:0.25} erdoor en laat 5 minuten inkoken.",10],
+    "Verdeel de vulling en {kaas} over {wraps}. Vouw de zijkanten naar binnen en rol strak op.",
+    ["Leg de rolletjes met de naad naar beneden op een bakplaat, bestrijk met {olie:0.5} en bak 15 minuten op 210 °C tot ze goudbruin zijn.",15],
+    "Snijd {tomaat} in blokjes en meng met het sap van {limoen} en {zout:0.25}. Eet met de salsa, {sla} en {kwark}."
+  ]},
+{ id:"tostadaskip", type:"diner", serves:2, time:30, t:["kip","mexicaans",1],
+  name:"Tostada's: krokante wraps met kip, bonen, sla en feta", short:"Mexicaanse platte taco's om uit de hand te eten.",
+  items:[["wraps",4],["olie",1],["kipfilet",250],["paprikapoeder",1],["komijn",0.5],["chili",0.25],["zout",0.5],["zwartebonen",200],["sla",80],["tomaat",2],["avocado",1],["feta",50],["limoen",0.5]],
+  steps:[
+    "Verwarm de oven voor op 200 °C. Bestrijk {wraps} met {olie:0.5} en leg ze op 2 bakplaten.",
+    ["Bak 6 minuten op 200 °C tot ze krokant zijn.",6],
+    ["Snijd {kipfilet} in reepjes, meng met {paprikapoeder}, {komijn}, {chili} en {zout:0.25} en bak in {olie:0.5} 6 minuten.",6],
+    GAAR,
+    ["Warm {zwartebonen} 3 minuten op met {zout:0.25} en prak ze grof.",3],
+    "Smeer de bonen op de krokante wraps. Leg {sla}, de kip, {tomaat} en {avocado} in blokjes erop. Verkruimel {feta} erover en knijp {limoen} erboven uit."
+  ]},
+{ id:"elotekipbowl", type:"diner", serves:2, time:35, t:["kip","mexicaans",0],
+  name:"Elote-bowl met kip, geroosterde maïs, rijst en limoen-feta", short:"Geïnspireerd op Mexicaanse straatmaïs.",
+  items:[["rijst",140],["water",210],["zout",0.5],["kipfilet",280],["paprikapoeder",1.5],["olie",1],["mais",200],["kwark",100],["feta",50],["limoen",1],["chili",0.25],["sla",80],["tomaat",2]],
+  steps:[...RICE({w:210,s:0.25}),
+    ["Ondertussen: snijd {kipfilet} in reepjes, meng met {paprikapoeder:1} en {zout:0.25} en bak in {olie} 6 minuten. Schep eruit.",6],
+    GAAR,
+    ["Bak uitgelekte {mais} in dezelfde pan op hoog vuur 5 minuten tot hij bruine plekjes krijgt.",5],
+    "Meng {kwark} met verkruimelde {feta}, het sap van {limoen:0.5}, {chili} en {paprikapoeder:0.5}. Schep de maïs erdoor.",
+    "Verdeel rijst, {sla}, {tomaat} in partjes, kip en de maïs over 2 kommen. Eet met partjes {limoen:0.5}."
+  ]},
+{ id:"adanakebab", type:"diner", serves:2, time:35, t:["rund","turks",1],
+  name:"Adana-kebab: pittige gehaktspiezen met pita en uiensalade", short:"Turks van de grill, maar dan uit de koekenpan.",
+  items:[["gehakt",300],["paprikapoeder",1.5],["chili",0.25],["komijn",1],["knoflook",2],["zout",0.5],["olie",1],["rodeui",1],["peterselie",15],["citroen",0.5],["pita",4],["tomaat",2],["kwark",150]],
+  steps:[
+    "Meng {gehakt} met {paprikapoeder:1}, {chili}, {komijn}, geperste {knoflook} en {zout:0.25}. Kneed 2 minuten en vorm 4 lange, platte worsten.",
+    ["Bak de kebabs in {olie} op middelhoog vuur 8 minuten, regelmatig keren, tot ze rondom bruin en gaar zijn.",8],
+    "Snijd {rodeui} in dunne ringen en meng met gehakte {peterselie}, {paprikapoeder:0.5}, het sap van {citroen} en {zout:0.25}.",
+    ["Warm {pita} 3 minuten op in een broodrooster.",3],
+    "Eet de kebabs in de pita met de uiensalade, {tomaat} in plakjes en {kwark}."
+  ]},
+{ id:"kurufasulye", type:"diner", serves:2, time:45, t:["rund","turks",0],
+  name:"Kuru fasulye: Turkse witte bonen in tomatensaus met rund en rijst", short:"Troostend stoofpotje dat in Turkije iedereen kent.",
+  items:[["runderreepjes",250],["olie",1],["ui",1],["paprika",1],["tompuree",30],["paprikapoeder",1],["wittebonen",400],["tomblokjes",200],["water",410],["zout",0.75],["rijst",140],["peterselie",10]],
+  steps:[
+    ["Bak {runderreepjes} in {olie} 3 minuten. Doe gesnipperde {ui} en {paprika} in blokjes erbij en bak 5 minuten.",8],
+    ["Roer {tompuree} en {paprikapoeder} erdoor. Voeg {wittebonen}, {tomblokjes}, {water:200} en {zout:0.5} toe en laat 25 minuten zacht koken.",25],
+    ...RICE({w:210,s:0.25}),
+    "Strooi {peterselie} over de bonen en eet met de rijst."
+  ]},
+{ id:"hunkarbegendi", type:"diner", serves:2, time:120, t:["rund","turks",0],
+  name:"Hünkar beğendi: Turkse rundstoof op auberginepuree met kaas", short:"'De sultan vond het lekker': mals vlees op romige aubergine.",
+  items:[["stoofvlees",350],["olie",1.5],["ui",1],["knoflook",2],["tompuree",30],["tomaat",2],["water",300],["runderbouillon",0.5],["zout",0.5],["aubergine",2],["melk",250],["maizena",2],["kaas",50],["nootmuskaat",0.25],["peterselie",10]],
+  steps:[
+    "Snijd {stoofvlees} in blokjes van 2 cm.",
+    ["Bak het vlees in {olie:1} 5 minuten bruin. Doe gesnipperde {ui} en {knoflook} erbij en bak 3 minuten. Roer {tompuree} en {tomaat} in blokjes erdoor.",8],
+    ["Voeg {water}, {runderbouillon} en {zout:0.25} toe en laat 90 minuten met deksel zacht stoven.",90],
+    ["Rooster ondertussen {aubergine} in een droge koekenpan of onder de grill 20 minuten, regelmatig keren, tot de schil zwart is en het vruchtvlees zacht. Schep het vruchtvlees eruit en hak fijn.",20],
+    ["Verwarm {melk} met {maizena} en {olie:0.5} al roerend 3 minuten tot het bindt. Roer de aubergine, {kaas}, {nootmuskaat} en {zout:0.25} erdoor.",3],
+    "Schep de auberginepuree op 2 borden en het vlees erop. Strooi {peterselie} erover."
+  ]},
+{ id:"fasolakiakip", type:"diner", serves:2, time:45, t:["kip","grieks",0],
+  name:"Fasolakia met kip: Griekse sperziebonen in tomatensaus met aardappel en feta", short:"Langzaam gestoofde boontjes, zoals op Kreta.",
+  items:[["kipdij",300],["oregano",1],["zout",0.75],["olie",1.5],["ui",1],["knoflook",2],["sperziebonen",300],["aardappel",300],["tomblokjes",400],["water",150],["feta",60],["peterselie",10],["brood",2]],
+  steps:[
+    "Snijd {kipdij} in stukken en meng met {oregano} en {zout:0.25}.",
+    ["Bak de kip in {olie} 5 minuten bruin. Doe gesnipperde {ui} en {knoflook} erbij en bak 3 minuten.",8],
+    ["Voeg {sperziebonen} in stukken, geschilde {aardappel} in blokjes, {tomblokjes}, {water} en {zout:0.5} toe en laat 30 minuten met deksel zacht stoven.",30],
+    GAAR,
+    "Verkruimel {feta} erover, strooi {peterselie} erover en eet met {brood}."
+  ]},
+{ id:"keftedes", type:"diner", serves:2, time:45, t:["rund","grieks",0],
+  name:"Keftedes: Griekse gehaktballetjes met citroenkrieltjes en tzatziki", short:"Met oregano en ui, lekker met komkommer.",
+  items:[["krieltjes",500],["zout",0.75],["citroen",0.5],["olie",1.5],["oregano",1.5],["gehakt",300],["ui",1],["paneermeel",25],["ei",1],["kwark",150],["komkommer",0.5],["knoflook",1],["tomaat",2]],
+  steps:[
+    "Verwarm de oven voor op 200 °C. Halveer {krieltjes} en meng op een bakplaat met {olie:1}, {oregano:0.5}, {zout:0.25} en het sap van {citroen}.",
+    ["Bak 30 minuten op 200 °C.",30],
+    "Meng {gehakt} met heel fijn gesnipperde {ui}, {paneermeel}, {ei}, {oregano:1} en {zout:0.25}. Draai er 14 balletjes van.",
+    ["Bak de balletjes in {olie:0.5} 10 minuten, regelmatig keren, tot ze rondom bruin en gaar zijn.",10],
+    "Rasp {komkommer}, knijp uit en meng met {kwark}, geperste {knoflook} en {zout:0.25}.",
+    "Eet de balletjes met de krieltjes, tzatziki en {tomaat} in partjes."
+  ]},
+{ id:"cocidolight", type:"diner", serves:2, time:50, t:["kip","spaans",0],
+  name:"Cocido light: Spaanse kikkererwtenstoof met kip, worst en kool", short:"Eenvoudige versie van de Madrileense stoofpot.",
+  items:[["kipdij",250],["rookworst",100],["water",700],["bouillon",1],["laurier",1],["wortel",150],["aardappel",300],["kikkererwten",250],["spitskool",200],["paprikapoeder",1],["zout",0.25],["peterselie",10]],
+  steps:[
+    ["Breng {water} met {bouillon}, {laurier}, {paprikapoeder} en {zout} aan de kook. Leg {kipdij} erin en laat 15 minuten zacht koken.",15],
+    ["Doe {wortel} in stukken, geschilde {aardappel} in stukken en {rookworst} in plakjes erbij en laat 15 minuten koken.",15],
+    ["Doe {kikkererwten} en {spitskool} in reepjes erbij en laat nog 8 minuten koken.",8],
+    GAAR,
+    "Haal de laurier eruit. Trek de kip in stukken en schep alles met de bouillon in diepe borden. Strooi {peterselie} erover."
+  ]},
+{ id:"fabada", type:"diner", serves:2, time:45, t:["varken","spaans",0],
+  name:"Fabada: Spaanse witte-bonenstoof met rookworst en spekjes", short:"Uit Asturië: romig, rokerig en vullend.",
+  items:[["spekreepjes",75],["rookworst",125],["ui",1],["knoflook",2],["paprikapoeder",1.5],["kurkuma",0.25],["wittebonen",500],["water",300],["bouillon",0.5],["laurier",1],["spinazie",150],["brood",2]],
+  steps:[
+    ["Bak {spekreepjes} 4 minuten zonder olie. Doe gesnipperde {ui} en {knoflook} erbij en bak 4 minuten.",8],
+    ["Roer {paprikapoeder} en {kurkuma} erdoor. Voeg {wittebonen}, {rookworst} in plakjes, {water}, {bouillon} en {laurier} toe en laat 25 minuten zacht koken.",25],
+    ["Prak een paar lepels bonen fijn tegen de rand van de pan zodat de saus dikker wordt. Roer {spinazie} erdoor en laat 2 minuten slinken.",2],
+    "Haal de laurier eruit en eet met {brood}."
+  ]},
+{ id:"pinchosmorunos", type:"diner", serves:2, time:50, t:["varken","spaans",1],
+  name:"Pinchos morunos: Spaanse kruidige varkensspiesjes met aardappel en salade", short:"Tapasklassieker, maar dan als hoofdgerecht.",
+  items:[["varkenshaas",300],["paprikapoeder",1.5],["komijn",1],["koriander",0.5],["chili",0.25],["knoflook",2],["citroen",0.5],["olie",2],["zout",0.75],["aardappel",500],["sla",80],["tomaat",2],["rodeui",0.5]],
+  steps:[
+    ["Snijd {varkenshaas} in blokjes en meng met {paprikapoeder:1}, {komijn}, {koriander}, {chili}, geperste {knoflook}, het sap van {citroen}, {olie:0.5} en {zout:0.25}. Laat 15 minuten staan.",15],
+    "Verwarm de oven voor op 220 °C. Snijd {aardappel} in blokjes en meng op een bakplaat met {olie:1}, {paprikapoeder:0.5} en {zout:0.25}.",
+    ["Bak 30 minuten op 220 °C, halverwege omscheppen.",30],
+    ["Rijg ondertussen het vlees aan spiesen en bak in {olie:0.5} 8 minuten, regelmatig keren. Vanbinnen mag het nog licht roze zijn.",8],
+    "Meng {sla}, {tomaat} in partjes en {rodeui} in ringen met {zout:0.25}. Eet met de spiesjes en aardappels."
+  ]},
+{ id:"merluzasalsaverde", type:"diner", serves:2, time:35, t:["vis","spaans",0],
+  name:"Merluza en salsa verde: witvis in peterseliesaus met aardappel en erwten", short:"Baskische klassieker, mild en fris.",
+  items:[["aardappel",500],["zout",0.75],["olie",1.5],["knoflook",3],["maizena",1],["water",200],["bouillon",0.5],["peterselie",25],["kabeljauw",300],["doperwten",150],["citroen",0.5]],
+  steps:[
+    ["Schil {aardappel}, snijd in plakken van 1 cm en kook 15 minuten in water met {zout:0.25}. Giet af.",15],
+    ["Bak ondertussen fijngehakte {knoflook} in {olie} 1 minuut op laag vuur. Roer {maizena} erdoor, giet {water} met {bouillon} erbij en roer 2 minuten tot het bindt.",3],
+    ["Roer fijngehakte {peterselie} erdoor. Leg {kabeljauw} met {zout:0.25} en {doperwten} in de saus en laat met deksel 7 minuten garen tot de vis wit is.",7],
+    "Knijp {citroen} erover uit, bestrooi met {zout:0.25} en eet met de aardappels."
+  ]},
+{ id:"arrozalhorno", type:"diner", serves:2, time:55, t:["varken","spaans",0],
+  name:"Arroz al horno: Valenciaanse ovenrijst met worst, kikkererwten en aardappel", short:"Rijst uit de oven met een krokant laagje.",
+  items:[["olie",1.5],["rookworst",125],["spekreepjes",50],["aardappel",200],["tomaat",2],["knoflook",3],["paprikapoeder",1.5],["kurkuma",0.25],["rijst",140],["kikkererwten",200],["water",350],["bouillon",0.75],["sla",80]],
+  steps:[
+    "Verwarm de oven voor op 220 °C. Snijd {rookworst} in plakjes, geschilde {aardappel} in dunne plakjes en {tomaat} doormidden.",
+    ["Bak worst, {spekreepjes} en aardappel in {olie} in een ovenvaste pan 5 minuten. Roer {paprikapoeder}, {kurkuma} en geperste {knoflook} erdoor.",5],
+    "Roer {rijst} en {kikkererwten} erdoor en giet {water} met {bouillon} erbij. Leg de tomaten met de snijkant naar boven erop.",
+    ["Bak 25 minuten op 220 °C tot de rijst gaar is en de bovenkant krokant.",25],
+    ["Laat 5 minuten rusten en eet met {sla}.",5]
+  ]},
+{ id:"potaufeu", type:"diner", serves:2, time:150, t:["rund","frans",0],
+  name:"Pot-au-feu: Franse runderbouillon met groente en mosterd", short:"Vlees en groente uit één pan, eet de bouillon erbij.",
+  items:[["stoofvlees",400],["water",1200],["runderbouillon",1],["laurier",2],["tijm",1],["kruidnagel",2],["ui",1],["wortel",300],["prei",1],["aardappel",400],["mosterd",3],["zout",0.25],["peterselie",10]],
+  steps:[
+    ["Doe {stoofvlees} in één stuk in een grote pan met {water}, {runderbouillon}, {laurier}, {tijm}, {zout} en {ui} met de {kruidnagel} erin geprikt. Breng aan de kook en laat 2 uur heel zacht trekken. Schep het schuim eraf.",120],
+    ["Doe {wortel} in stukken, {prei} in stukken en geschilde {aardappel} in stukken erbij en laat nog 25 minuten trekken.",25],
+    "Haal laurier, ui en kruidnagel eruit. Snijd het vlees in plakken.",
+    "Eet vlees en groente in diepe borden met wat bouillon, {mosterd} en {peterselie}."
+  ]},
+{ id:"cannellonigehakt", type:"diner", serves:2, time:60, t:["rund","italiaans",0],
+  name:"Cannelloni van lasagnebladen met gehakt, spinazie en mozzarella", short:"Opgerolde lasagne uit de oven.",
+  items:[["olie",1],["gehakt",250],["ui",1],["knoflook",2],["spinazie",200],["kwark",100],["zout",0.5],["nootmuskaat",0.25],["lasagne",125],["passata",400],["italiaans",1],["mozzarella",100],["sla",80]],
+  steps:[
+    "Verwarm de oven voor op 200 °C.",
+    ["Bak {gehakt} rul in {olie} 5 minuten met gesnipperde {ui} en {knoflook}. Doe {spinazie} erbij en laat slinken. Haal van het vuur en roer {kwark}, {nootmuskaat} en {zout:0.25} erdoor.",7],
+    ["Week {lasagne} 3 minuten in heet water zodat ze buigzaam worden.",3],
+    "Meng {passata} met {italiaans} en {zout:0.25} en schep de helft in een ovenschaal. Leg een streep vulling op elk blad, rol op en leg ze met de naad naar beneden in de schaal.",
+    ["Giet de rest van de saus erover, leg {mozzarella} in plakjes erop en bak 30 minuten op 200 °C.",30],
+    "Eet met {sla}."
+  ]}
+,
+/* ============ Avondeten d23: nog 25 nieuwe (november 2026) ============ */
+{ id:"ribollita", type:"diner", serves:2, time:50, t:["vega","italiaans",0],
+  name:"Ribollita: Toscaanse bonensoep met boerenkool, brood en Parmezaan", short:"Dikke soep die een hele maaltijd is.",
+  items:[["olie",1.5],["ui",1],["wortel",150],["knoflook",2],["tomblokjes",400],["wittebonen",400],["water",700],["groentebouillon",1],["rozemarijn",0.5],["boerenkool",200],["zout",0.25],["brood",3],["parmezaan",40]],
+  steps:[
+    ["Bak gesnipperde {ui}, {wortel} in blokjes en {knoflook} in {olie:1} 6 minuten.",6],
+    ["Voeg {tomblokjes}, {wittebonen}, {water}, {groentebouillon}, {rozemarijn} en {zout} toe en laat 15 minuten koken.",15],
+    ["Doe {boerenkool} erbij en laat 10 minuten koken. Prak een deel van de bonen fijn tegen de rand.",10],
+    ["Scheur {brood} in stukken, roer erdoor en laat 5 minuten staan tot de soep dik is.",5],
+    "Schep in diepe borden, druppel {olie:0.5} erover en rasp {parmezaan} erover."
+  ]},
+{ id:"porchettavarkenshaas", type:"diner", serves:2, time:50, t:["varken","italiaans",0],
+  name:"Porchetta-varkenshaas met rozemarijn, knoflook en ovenaardappels", short:"De smaak van Italiaans feestvlees, in een uur klaar.",
+  items:[["aardappel",500],["olie",2],["zout",0.75],["varkenshaas",350],["knoflook",3],["rozemarijn",1],["tijm",0.5],["citroen",0.5],["peper",0.25],["sperziebonen",250]],
+  steps:[
+    "Verwarm de oven voor op 210 °C. Snijd {aardappel} in partjes en meng op een bakplaat met {olie:1} en {zout:0.25}.",
+    ["Bak de aardappels 15 minuten op 210 °C.",15],
+    "Meng geperste {knoflook}, {rozemarijn}, {tijm}, geraspte schil van {citroen}, {peper}, {olie:1} en {zout:0.5}. Wrijf {varkenshaas} ermee in.",
+    ["Leg het vlees tussen de aardappels en bak 20 minuten op 210 °C. Laat 5 minuten rusten onder folie. Vanbinnen mag het nog licht roze zijn.",25],
+    ["Kook ondertussen {sperziebonen} 7 minuten in water en giet af.",7],
+    "Snijd het vlees in plakken en eet met de aardappels en boontjes."
+  ]},
+{ id:"pollolimone", type:"diner", serves:2, time:40, t:["kip","italiaans",0],
+  name:"Pollo al limone: citroenkip met krieltjes en broccoli", short:"Frisse Italiaanse kip in een glanzende citroensaus.",
+  items:[["krieltjes",500],["zout",0.75],["kipfilet",300],["maizena",1.5],["olie",1.5],["knoflook",2],["water",150],["bouillon",0.5],["citroen",1],["honing",0.5],["peterselie",10],["broccoli",250]],
+  steps:[
+    ["Halveer {krieltjes} en kook 12 minuten in water met {zout:0.25}. Giet af.",12],
+    "Snijd ondertussen {kipfilet} horizontaal door tot 4 dunne lapjes. Bestrooi met {zout:0.25} en wentel door {maizena:1}.",
+    ["Bak de kip in {olie:1} 3 minuten per kant. Schep eruit.",6],
+    ["Bak geperste {knoflook} 30 seconden. Roer {maizena:0.5} door {water} en giet met {bouillon}, het sap van {citroen} en {honing} in de pan. Laat 2 minuten binden en leg de kip terug.",3],
+    GAAR,
+    ["Bak de krieltjes en {broccoli} in roosjes in {olie:0.5} 5 minuten met {zout:0.25}.",5],
+    "Strooi {peterselie} over de kip en eet met de krieltjes en broccoli."
+  ]},
+{ id:"pastatonno", type:"diner", serves:2, time:25, t:["vis","italiaans",0],
+  name:"Pasta al tonno: tonijn-tomatensaus met olijven en spinazie", short:"Snelle voorraadkast-pasta uit Italië.",
+  items:[["zout",1],["pasta",170],["olie",1],["ui",1],["knoflook",2],["passata",400],["oregano",1],["olijven",40],["tonijn",220],["spinazie",150],["parmezaan",30]],
+  steps:[...PASTA({s:1}),
+    ["Ondertussen: bak gesnipperde {ui} en {knoflook} in {olie} 4 minuten. Voeg {passata}, {oregano} en {olijven} toe en laat 8 minuten zacht koken.",12],
+    ["Roer uitgelekte {tonijn} en {spinazie} erdoor en verwarm 2 minuten.",2],
+    "Schep de pasta door de saus en rasp {parmezaan} erover."
+  ]},
+{ id:"kipdijonnaise", type:"diner", serves:2, time:40, t:["kip","frans",0],
+  name:"Kip à la dijonnaise: kip in mosterd-roomsaus met krieltjes en boontjes", short:"Franse bistroklassieker met grove mosterd.",
+  items:[["krieltjes",500],["zout",0.75],["kipfilet",300],["olie",1.5],["ui",1],["champignons",150],["mosterd",3],["kookroom",100],["water",100],["tijm",0.5],["sperziebonen",250]],
+  steps:[
+    ["Halveer {krieltjes} en kook 12 minuten in water met {zout:0.25}. Giet af en bak 5 minuten in {olie:0.5} met {zout:0.25}.",17],
+    ["Bestrooi {kipfilet} met {zout:0.25} en bak in {olie:1} 4 minuten per kant. Schep eruit.",8],
+    ["Bak gesnipperde {ui} en {champignons} in plakjes 4 minuten. Roer {mosterd}, {kookroom}, {water} en {tijm} erdoor, leg de kip terug en laat 5 minuten zacht koken.",9],
+    GAAR,
+    ["Kook ondertussen {sperziebonen} 7 minuten in water en giet af.",7],
+    "Eet de kip met de saus, krieltjes en boontjes."
+  ]},
+{ id:"pouletbasquaise", type:"diner", serves:2, time:45, t:["kip","frans",1],
+  name:"Poulet basquaise: Baskische kip met paprika, tomaat en rijst", short:"Gestoofde kip met veel paprika en een snufje pit.",
+  items:[["kipdij",300],["zout",0.75],["olie",1],["ui",1],["paprika",2],["knoflook",2],["paprikapoeder",1.5],["chili",0.25],["tomblokjes",400],["tijm",0.5],["laurier",1],["rijst",140],["water",210],["peterselie",10]],
+  steps:[
+    ["Bestrooi {kipdij} met {zout:0.25} en bak in {olie} 6 minuten bruin. Schep eruit.",6],
+    ["Bak {ui} en {paprika} in reepjes en {knoflook} 6 minuten zacht. Roer {paprikapoeder} en {chili} erdoor.",6],
+    ["Voeg {tomblokjes}, {tijm}, {laurier} en {zout:0.25} toe, leg de kip terug en laat 20 minuten met deksel zacht stoven.",20],
+    ...RICE({w:210,s:0.25}),
+    GAAR,
+    "Haal de laurier eruit, strooi {peterselie} erover en eet met de rijst."
+  ]},
+{ id:"bitoque", type:"diner", serves:2, time:40, t:["rund","portugees",0],
+  name:"Bitoque: Portugese biefstuk met gebakken ei, ovenfriet en salade", short:"Het snelle lunchcafé-gerecht van Portugal.",
+  items:[["aardappel",500],["olie",2],["zout",0.75],["biefstuk",300],["knoflook",2],["laurier",1],["water",50],["ei",2],["sla",80],["tomaat",2],["azijn",0.5]],
+  steps:[
+    "Verwarm de oven voor op 220 °C. Snijd {aardappel} in frietjes van 1 cm en meng op een bakplaat met {olie:1} en {zout:0.25}.",
+    ["Bak 30 minuten op 220 °C, halverwege omscheppen.",30],
+    ["Bestrooi {biefstuk} met {zout:0.25} en bak in {olie:0.5} met geplette {knoflook} en {laurier} 2 tot 3 minuten per kant. Schep eruit en laat rusten.",6],
+    ["Giet {water} in de pan en laat 1 minuut inkoken tot een sausje.",1],
+    ["Bak {ei} als spiegelei in {olie:0.5}, 3 minuten.",3],
+    "Meng {sla} en {tomaat} in partjes met {azijn} en {zout:0.25}. Leg het ei op het vlees, giet het sausje erover en eet met friet en salade."
+  ]},
+{ id:"witvisnatas", type:"diner", serves:2, time:50, t:["vis","portugees",0],
+  name:"Witvis com natas: Portugese ovenschotel met room, aardappel en ui", short:"Romig en zacht, naar het Portugese bacalhau com natas.",
+  items:[["aardappel",500],["olie",1],["ui",1],["kabeljauw",300],["zout",0.5],["kookroom",125],["melk",100],["nootmuskaat",0.25],["kaas",40],["sperziebonen",250]],
+  steps:[
+    "Verwarm de oven voor op 200 °C. Schil {aardappel} en snijd in kleine blokjes.",
+    ["Bak de aardappels in {olie} 10 minuten. Doe {ui} in ringen erbij en bak 5 minuten.",15],
+    "Snijd {kabeljauw} in stukken. Schep met de aardappels in een ovenschaal en bestrooi met {zout}. Meng {kookroom}, {melk} en {nootmuskaat} en giet erover. Strooi {kaas} erover.",
+    ["Bak 25 minuten op 200 °C tot het goudbruin is en de vis wit.",25],
+    ["Kook ondertussen {sperziebonen} 7 minuten in water en giet af.",7]
+  ]},
+{ id:"escovitchvis", type:"diner", serves:2, time:35, t:["vis","caribisch",1],
+  name:"Escovitch-vis: Jamaicaanse gebakken witvis met zure groente en rijst", short:"Krokante vis met een frisse, pittige azijnsaus.",
+  items:[["rijst",140],["water",260],["zout",0.75],["kabeljauw",300],["paprikapoeder",1],["maizena",1],["olie",2],["ui",1],["paprika",1],["wortel",100],["azijn",2],["honing",1],["chili",0.25],["tijm",0.5],["zwartebonen",200]],
+  steps:[...RICE({w:210,s:0.25}),
+    "Ondertussen: bestrooi {kabeljauw} met {paprikapoeder} en {zout:0.25} en wentel door {maizena}.",
+    ["Bak de vis in {olie:1.5} 3 minuten per kant tot hij goudbruin en wit vanbinnen is. Leg op een bord.",6],
+    ["Bak {ui} in ringen, {paprika} en {wortel} in reepjes in {olie:0.5} 3 minuten. Doe {azijn}, {honing}, {chili}, {tijm}, {water:50} en {zout:0.25} erbij en laat 2 minuten koken.",5],
+    ["Warm {zwartebonen} 3 minuten op.",3],
+    "Schep de groente met het vocht over de vis en eet met rijst en bonen."
+  ]},
+{ id:"brownstewkip", type:"diner", serves:2, time:50, t:["kip","caribisch",1],
+  name:"Brown stew chicken: Jamaicaanse stoofkip met wortel en rijst", short:"Donkere, licht zoete saus met tijm.",
+  items:[["kipdij",350],["ketjap",1.5],["paprikapoeder",1],["tijm",1],["knoflook",2],["gember",0.5],["olie",1],["ui",1],["paprika",1],["wortel",150],["tompuree",20],["water",410],["zout",0.25],["chili",0.25],["rijst",140],["lenteui",2]],
+  steps:[
+    "Meng {kipdij} met {ketjap}, {paprikapoeder}, {tijm}, geperste {knoflook} en {gember}.",
+    ["Bak de kip in {olie} 6 minuten bruin. Doe {ui}, {paprika} en {wortel} in stukken erbij en bak 3 minuten.",9],
+    ["Roer {tompuree}, {water:200} en {chili} erdoor en laat 25 minuten met deksel zacht stoven.",25],
+    ...RICE({w:210,s:0.25}),
+    GAAR,
+    "Strooi {lenteui} in ringetjes erover en eet met de rijst."
+  ]},
+{ id:"moksimeti", type:"diner", serves:2, time:40, t:["kip","caribisch",0],
+  name:"Moksi meti: Surinaams gemengd vlees met paksoi en rijst", short:"Kip, varken en worst, zoet-zout gebakken.",
+  items:[["rijst",140],["water",210],["zout",0.25],["kipdij",150],["varkensreepjes",150],["rookworst",75],["ketjap",1.5],["sojasaus",0.5],["honing",0.5],["knoflook",2],["olie",1],["paksoi",250],["ui",1],["sambal",1]],
+  steps:[...RICE({w:210,s:0.25}),
+    "Ondertussen: snijd {kipdij} in stukken en {rookworst} in plakjes. Meng kip en {varkensreepjes} met {ketjap}, {sojasaus}, {honing} en geperste {knoflook}.",
+    ["Bak het vlees in {olie} op hoog vuur 7 minuten tot het kleverig en bruin is. Doe de worst de laatste 2 minuten erbij.",7],
+    GAAR,
+    ["Bak {ui} in ringen en {paksoi} in stukken 3 minuten in dezelfde pan.",3],
+    "Eet het vlees met de rijst, paksoi en {sambal}."
+  ]},
+{ id:"stobarund", type:"diner", serves:2, time:120, t:["rund","caribisch",1],
+  name:"Stoba: Antilliaans stoofvlees met paprika, tomaat en rijst", short:"Langzaam gestoofd met komijn en een beetje pit.",
+  items:[["stoofvlees",350],["komijn",1],["knoflook",3],["zout",0.5],["olie",1],["ui",1],["paprika",1],["tomaat",2],["tompuree",30],["chili",0.25],["water",510],["runderbouillon",0.5],["azijn",0.5],["rijst",140],["sperziebonen",200]],
+  steps:[
+    "Snijd {stoofvlees} in blokjes en meng met {komijn}, geperste {knoflook} en {zout:0.25}.",
+    ["Bak het vlees in {olie} 5 minuten bruin. Doe {ui}, {paprika} en {tomaat} in stukjes erbij en bak 3 minuten.",8],
+    ["Roer {tompuree} en {chili} erdoor. Voeg {water:300}, {runderbouillon} en {azijn} toe en laat 90 minuten met deksel zacht stoven.",90],
+    ...RICE({w:210,s:0.25}),
+    ["Kook {sperziebonen} 7 minuten in water en giet af.",7],
+    "Eet het stoofvlees met de rijst en boontjes."
+  ]},
+{ id:"cobbsalad", type:"diner", serves:2, time:35, t:["kip","amerikaans",0],
+  name:"Cobb-salade met kip, ei, spekjes, avocado en krieltjes", short:"Amerikaanse maaltijdsalade in rijtjes.",
+  items:[["krieltjes",350],["zout",0.5],["ei",2],["kipfilet",250],["olie",1.5],["spekreepjes",50],["sla",150],["tomaat",2],["avocado",1],["kaas",40],["mosterd",1],["azijn",1],["honing",0.5]],
+  steps:[
+    ["Halveer {krieltjes} en kook 12 minuten in water met {zout:0.25}. Giet af.",12],
+    EGGS({m:9}),
+    ["Bestrooi {kipfilet} met {zout:0.25} en bak in {olie:0.5} 5 minuten per kant. Bak {spekreepjes} 4 minuten mee.",10],
+    GAAR,
+    "Meng {olie:1}, {mosterd}, {azijn} en {honing}.",
+    "Leg {sla} op 2 borden. Leg in rijtjes de kip in plakjes, de eieren in partjes, de spekjes, {tomaat} en {avocado} in blokjes, de krieltjes en {kaas} in blokjes. Giet de dressing erover."
+  ]},
+{ id:"meatballsubs", type:"diner", serves:2, time:35, t:["rund","amerikaans",0],
+  name:"Meatball subs: broodjes gehaktbal met tomatensaus en mozzarella", short:"Amerikaanse broodjes uit de oven, met salade.",
+  items:[["gehakt",300],["paneermeel",25],["ei",1],["italiaans",1],["zout",0.5],["olie",1],["passata",300],["knoflook",1],["burgerbol",2],["mozzarella",80],["sla",80],["komkommer",0.5]],
+  steps:[
+    "Verwarm de oven voor op 200 °C. Meng {gehakt} met {paneermeel}, {ei}, {italiaans:0.5} en {zout:0.25}. Draai er 12 balletjes van.",
+    ["Bak de balletjes in {olie} 6 minuten bruin. Voeg {passata}, geperste {knoflook}, {italiaans:0.5} en {zout:0.25} toe en laat 10 minuten zacht koken.",16],
+    "Snijd {burgerbol} open, schep de balletjes met saus erin en leg {mozzarella} erop.",
+    ["Bak 6 minuten op 200 °C tot de kaas gesmolten is.",6],
+    "Eet met {sla} en {komkommer} in plakjes."
+  ]},
+{ id:"boerenpanspek", type:"diner", serves:2, time:40, t:["varken","hollands",0],
+  name:"Boerenpan met sperziebonen, spekjes, gebakken aardappels en ei", short:"Ouderwets Hollands uit één koekenpan.",
+  items:[["aardappel",500],["zout",0.5],["sperziebonen",300],["spekreepjes",100],["olie",1],["ui",1],["ei",4],["peper",0.25],["nootmuskaat",0.25]],
+  steps:[
+    ["Schil {aardappel}, snijd in blokjes en kook 8 minuten in water met {zout:0.25}. Doe {sperziebonen} in stukken de laatste 6 minuten erbij. Giet af.",8],
+    ["Bak {spekreepjes} 4 minuten zonder olie. Doe {olie}, de aardappels en {ui} in ringen erbij en bak 10 minuten tot de aardappels bruin zijn.",14],
+    ["Schep de boontjes erdoor en bestrooi met {peper}, {nootmuskaat} en {zout:0.25}. Maak 4 kuiltjes, breek {ei} erin en laat met deksel 5 minuten garen.",5]
+  ]},
+{ id:"sayadieh", type:"diner", serves:2, time:50, t:["vis","midden-oosten",0],
+  name:"Sayadieh: Libanese visrijst met gekaramelliseerde ui en komijn", short:"Witvis op kruidige bruine rijst met pinda's.",
+  items:[["olie",2],["ui",2],["rijst",140],["komijn",1],["kaneel",0.25],["kurkuma",0.25],["water",280],["bouillon",0.5],["zout",0.75],["kabeljauw",300],["pindas",20],["citroen",0.5],["peterselie",10],["kwark",100],["tomaat",2]],
+  steps:[
+    ["Snijd {ui} in dunne ringen en bak in {olie:1.5} 15 minuten op middelhoog vuur tot ze diep goudbruin zijn. Schep de helft eruit.",15],
+    ["Roer gespoelde {rijst}, {komijn}, {kaneel} en {kurkuma} door de rest van de ui. Voeg {water}, {bouillon} en {zout:0.5} toe en laat 12 minuten met deksel op laag vuur garen.",12],
+    ["Bestrooi {kabeljauw} met {zout:0.25} en bak in {olie:0.5} 3 minuten per kant tot de vis wit is.",6],
+    "Schep de rijst op 2 borden, leg de vis erop en strooi de rest van de ui, {pindas} en {peterselie} erover. Knijp {citroen} erboven uit en eet met {kwark} en {tomaat}."
+  ]},
+{ id:"fattehkip", type:"diner", serves:2, time:35, t:["kip","midden-oosten",0],
+  name:"Fatteh met kip: krokante pita, kikkererwten en knoflookyoghurt", short:"Laagjesgerecht uit Syrië en Libanon.",
+  items:[["pita",3],["olie",1.5],["kipfilet",250],["komijn",1],["paprikapoeder",1],["zout",0.5],["kikkererwten",250],["kwark",250],["knoflook",2],["citroen",0.5],["pindas",20],["peterselie",10]],
+  steps:[
+    "Verwarm de oven voor op 200 °C. Scheur {pita} in stukjes, meng met {olie:0.5} en leg op een bakplaat.",
+    ["Bak 8 minuten op 200 °C tot ze krokant zijn.",8],
+    ["Snijd {kipfilet} in reepjes, meng met {komijn}, {paprikapoeder} en {zout:0.25} en bak in {olie:1} 6 minuten.",6],
+    GAAR,
+    ["Warm {kikkererwten} 3 minuten op.",3],
+    "Meng {kwark} met geperste {knoflook}, het sap van {citroen} en {zout:0.25}.",
+    "Leg in 2 diepe borden de pitachips, dan de kikkererwten, de knoflookyoghurt en de kip. Strooi {pindas} en {peterselie} erover."
+  ]},
+{ id:"myasopofrantsuzki", type:"diner", serves:2, time:55, t:["varken","oost-europees",0],
+  name:"Vlees op Franse wijze: Russische ovenschotel met varkenshaas, aardappel en kaas", short:"Feestgerecht uit Rusland: laagjes onder gesmolten kaas.",
+  items:[["aardappel",500],["zout",0.75],["varkenshaas",300],["ui",1],["champignons",150],["kwark",100],["mosterd",1],["kaas",60],["olie",0.5],["sla",80],["komkommer",0.5]],
+  steps:[
+    "Verwarm de oven voor op 200 °C. Schil {aardappel} en snijd in dunne plakjes. Leg ze in een ingevette ovenschaal ({olie}) en bestrooi met {zout:0.25}.",
+    "Snijd {varkenshaas} in plakken van 1 cm, druk plat en leg op de aardappels. Bestrooi met {zout:0.25}. Leg {ui} in ringen en {champignons} in plakjes erop.",
+    "Meng {kwark} met {mosterd} en {zout:0.25}, smeer over de schotel en strooi {kaas} erover.",
+    ["Bak 40 minuten op 200 °C tot de aardappels zacht zijn en de kaas bruin.",40],
+    "Eet met {sla} en {komkommer}."
+  ]},
+{ id:"chkmeruli", type:"diner", serves:2, time:45, t:["kip","oost-europees",0],
+  name:"Chkmeruli: Georgische kip in knoflook-roomsaus met krieltjes", short:"Veel knoflook, romige saus, krokante kip.",
+  items:[["krieltjes",500],["zout",0.75],["kipdij",350],["olie",1.5],["knoflook",5],["kookroom",125],["melk",100],["koriander",0.5],["spinazie",150]],
+  steps:[
+    ["Halveer {krieltjes} en kook 12 minuten in water met {zout:0.25}. Giet af.",12],
+    ["Bestrooi {kipdij} met {zout:0.25} en bak in {olie:1} 10 minuten, eerst op de huidkant, tot hij rondom bruin is.",10],
+    ["Doe fijngehakte {knoflook} erbij en bak 1 minuut. Giet {kookroom} en {melk} erbij met {koriander} en {zout:0.25} en laat 8 minuten zacht koken.",9],
+    GAAR,
+    ["Bak de krieltjes in {olie:0.5} 5 minuten krokant. Roer {spinazie} erdoor tot hij slinkt.",5],
+    "Eet de kip met de saus, krieltjes en spinazie."
+  ]},
+{ id:"karaage", type:"diner", serves:2, time:40, t:["kip","japans",0],
+  name:"Karaage: Japanse krokante kip met rijst en komkommersalade", short:"Gemarineerd in soja en gember, knapperig gebakken.",
+  items:[["kipdij",350],["sojasaus",1.5],["gember",1],["knoflook",2],["maizena",3],["olie",2],["rijst",140],["water",210],["zout",0.25],["komkommer",1],["azijn",1],["honing",0.5],["sesam",1],["citroen",0.5],["kwark",50]],
+  steps:[
+    ["Snijd {kipdij} in stukken en meng met {sojasaus}, {gember} en geperste {knoflook}. Laat 10 minuten staan.",10],
+    ...RICE({w:210,s:0.25}),
+    "Ondertussen: snijd {komkommer} in dunne plakjes en meng met {azijn}, {honing} en {sesam}.",
+    ["Wentel de kip door {maizena} en bak in {olie} in 2 rondes, per ronde 6 minuten, tot ze krokant is.",12],
+    GAAR,
+    "Eet de kip met partjes {citroen}, de rijst, de komkommer en {kwark} als dipsaus."
+  ]},
+{ id:"nikujaga", type:"diner", serves:2, time:40, t:["rund","japans",0],
+  name:"Nikujaga: Japanse rund-aardappelstoof met wortel en erwten", short:"Japans huiskeukenkostje, zoet en hartig.",
+  items:[["olie",1],["runderreepjes",250],["ui",1],["aardappel",500],["wortel",150],["water",350],["sojasaus",2],["honing",1.5],["doperwten",100],["lenteui",2]],
+  steps:[
+    ["Bak {runderreepjes} in {olie} 2 minuten. Doe {ui} in partjes erbij en bak 2 minuten.",4],
+    ["Doe geschilde {aardappel} in grote stukken, {wortel} in stukken, {water}, {sojasaus} en {honing} erbij. Laat 20 minuten met deksel zacht koken.",20],
+    ["Doe {doperwten} erbij en laat zonder deksel nog 5 minuten koken tot de saus wat inkookt.",5],
+    "Strooi {lenteui} in ringetjes erover en eet uit diepe borden."
+  ]},
+{ id:"shogayaki", type:"diner", serves:2, time:30, t:["varken","japans",0],
+  name:"Shōgayaki: Japans gembervarken met rijst en kool", short:"Dunne plakjes varkensvlees in gembersaus.",
+  items:[["rijst",140],["water",210],["zout",0.25],["varkensreepjes",300],["sojasaus",2],["honing",1],["gember",1.5],["knoflook",1],["olie",1],["ui",1],["spitskool",200],["citroen",0.5],["sesam",1]],
+  steps:[...RICE({w:210,s:0.25}),
+    "Ondertussen: meng {sojasaus}, {honing}, {gember} en geperste {knoflook}. Schep de helft door {varkensreepjes}.",
+    ["Bak {ui} in partjes in {olie} 3 minuten. Doe het vlees erbij en bak op hoog vuur 4 minuten. Giet de rest van de saus erbij en bak 1 minuut.",8],
+    "Snijd {spitskool} in heel dunne reepjes en knijp {citroen} erover uit.",
+    "Eet het vlees met de rijst en de kool en strooi {sesam} erover."
+  ]},
+{ id:"kipchettinad", type:"diner", serves:2, time:45, t:["kip","indiaas",2],
+  name:"Kip chettinad: pittige Zuid-Indiase peper-kokoscurry met rijst", short:"Voor wie van pit houdt: zwarte peper en chili.",
+  items:[["rijst",140],["water",310],["zout",0.75],["kipdij",300],["ui",1],["knoflook",3],["tomaat",2],["olie",1],["gember",1],["peper",0.5],["koriander",1],["komijn",1],["kurkuma",0.5],["chili",0.5],["kokosmelk",150],["sperziebonen",200]],
+  steps:[...RICE({w:210,s:0.25}),
+    "Ondertussen: snijd {kipdij} in stukken. Snipper {ui} en {knoflook} en snijd {tomaat} in stukjes.",
+    ["Bak de ui in {olie} 6 minuten bruin. Doe knoflook, {gember}, {peper}, {koriander}, {komijn}, {kurkuma} en {chili} erbij en bak 1 minuut.",7],
+    ["Bak de kip 4 minuten mee. Voeg tomaat, {kokosmelk}, {water:100} en {zout:0.5} toe en laat 15 minuten zacht koken.",19],
+    GAAR,
+    ["Kook {sperziebonen} 7 minuten in water en giet af.",7],
+    "Eet de curry met de rijst en de boontjes."
+  ]},
+{ id:"chilaquiles", type:"diner", serves:2, time:35, t:["kip","mexicaans",1],
+  name:"Chilaquiles met kip: krokante tortillachips in tomatensaus met ei", short:"Mexicaans troosteten met feta en avocado.",
+  items:[["wraps",3],["olie",1.5],["kipfilet",200],["zout",0.5],["ui",1],["knoflook",2],["passata",300],["komijn",0.5],["chili",0.25],["ei",2],["feta",50],["avocado",1],["limoen",0.5]],
+  steps:[
+    "Verwarm de oven voor op 200 °C. Snijd {wraps} in punten, meng met {olie:0.5} en leg op een bakplaat.",
+    ["Bak 8 minuten op 200 °C tot ze krokant zijn.",8],
+    ["Snijd {kipfilet} in kleine reepjes en bak met {zout:0.25} in {olie:0.5} 5 minuten.",5],
+    GAAR,
+    ["Bak gesnipperde {ui} en {knoflook} 3 minuten. Voeg {passata}, {komijn}, {chili} en {zout:0.25} toe en laat 5 minuten koken.",8],
+    ["Bak {ei} als spiegelei in {olie:0.5}, 3 minuten.",3],
+    "Schep de chips en kip door de saus en verdeel over 2 borden. Leg het ei erop, verkruimel {feta} erover en eet met {avocado} en {limoen}."
+  ]},
+{ id:"sopadelima", type:"diner", serves:2, time:40, t:["kip","mexicaans",1],
+  name:"Sopa de lima: Mexicaanse kip-limoensoep met tortillachips en avocado", short:"Frisse, heldere soep uit Yucatán.",
+  items:[["wraps",2],["olie",1],["ui",1],["knoflook",2],["paprika",1],["tomaat",2],["oregano",1],["chili",0.25],["water",800],["bouillon",1],["kipfilet",300],["zout",0.25],["mais",140],["limoen",1.5],["avocado",1],["kaas",40]],
+  steps:[
+    "Verwarm de oven voor op 200 °C. Snijd {wraps} in reepjes en bak 7 minuten op 200 °C tot ze krokant zijn.",
+    ["Bak gesnipperde {ui}, {knoflook} en {paprika} in blokjes in {olie} 5 minuten. Doe {tomaat} in stukjes, {oregano} en {chili} erbij en bak 2 minuten.",7],
+    ["Voeg {water}, {bouillon} en {zout} toe en leg {kipfilet} erin. Laat 15 minuten zacht koken.",15],
+    GAAR,
+    ["Trek de kip in draadjes en doe terug met {mais} en het sap van {limoen:1}. Verwarm 2 minuten.",2],
+    "Schep in kommen en leg de tortillareepjes, {avocado} in blokjes, geraspte {kaas} en partjes {limoen:0.5} erop."
+  ]}
+,
 { id:"lkipsate", type:"lunch", serves:5, time:40, heat:"magnetron", t:["kip","aziatisch",0],
   name:"Kipsaté met rijst en sperziebonen", short:"Pindasaus, kip en boontjes. Blijft lekker na opwarmen.",
   items:[["kipfilet",1000],["rijst",300],["water",600],["zout",0.5],["sperziebonen",600],["olie",1],["knoflook",2],["pindakaas",4],["ketjap",3],["sojasaus",1],["kerrie",1],["limoen",1]],
@@ -12095,7 +12616,7 @@ async function cloudSavePhoto(id, img, d){
   catch(e){ console.warn(e); toast("Foto online zetten lukte niet. Hij staat wel op je telefoon."); }
 }
 /* ============ Feedback van gebruikers (anoniem, alleen Sem kan het lezen in Firebase) ============ */
-const APP_VERSION = "v46";
+const APP_VERSION = "v47";
 const FB_ABOUT = [["algemeen","De hele app"],["planning","Planning"],["recepten","Recepten"],["boodschappen","Boodschappen"],["vandaag","Vandaag"],["profiel","Profiel"]];
 async function flushFeedback(){
   if (!CLOUD.on || !(S.fbQueue || []).length) return;
